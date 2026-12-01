@@ -147,3 +147,89 @@ h5 {
   flex-direction: column;
   align-items: center;
 }
+
+.img-app {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 48px;
+}
+
+.platform-icons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.platform-icons img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 32px;
+}
+
+.platform-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.platform-links .store-badge {
+  display: block;
+  width: auto;
+}
+
+.platform-links .store-apple {
+  height: 40px;
+}
+
+.platform-links .store-google {
+  height: 58px;
+}
+
+.platform-browser {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px 0 10px;
+  border-radius: 7px;
+  background: #000;
+  color: #fff;
+  gap: 8px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.platform-browser:hover,
+.platform-browser:focus {
+  color: #fff;
+}
+
+.platform-browser svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.platform-browser-copy {
+  display: flex;
+  flex-direction: column;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1;
+}
+
+.platform-browser-copy span {
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.platform-browser-copy strong {
+  margin-top: 1px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
