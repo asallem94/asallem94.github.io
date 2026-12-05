@@ -233,3 +233,27 @@ h5 {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+
+.aiide-logo {
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  border-radius: 34px;
+}
+
+.img-desktop {
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  border-radius: 12px;
+}
+
+.aiide-other {
+  margin: -4px 0 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+}
+
+.aiide-other a {
+  color: #fff;
+}
