@@ -248,12 +248,26 @@ h5 {
   border-radius: 12px;
 }
 
-.aiide-other {
+.aiide-installers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin: -4px 0 12px;
-  color: rgba(255, 255, 255, 0.72);
+  padding: 0;
+  list-style: none;
   font-size: 13px;
 }
 
-.aiide-other a {
-  color: #fff;
+.aiide-installers li {
+  margin: 0;
+}
+
+.aiide-installers a {
+  color: #526cbb;
+}
+
+.aiide-installers a:hover,
+.aiide-installers a:focus {
+  color: #3d5499;
+  text-decoration: underline;
 }

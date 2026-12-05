@@ -232,13 +232,19 @@
                 </span>
               </a>
             </div>
-            <p class="aiide-other" id="aiide-other">Also available for <a data-os="mac" href="https://github.com/asallem94/aiide/releases/latest">macOS</a>, <a data-os="win" href="https://github.com/asallem94/aiide/releases/latest">Windows</a>, and <a data-os="linux" href="https://github.com/asallem94/aiide/releases/latest">Linux</a>.</p>
+            <ul class="aiide-installers" id="aiide-installers">
+              <li><a data-installer="mac-arm64" href="https://github.com/asallem94/aiide/releases/download/v0.1.1/aiide-0.1.1-mac-arm64.dmg">macOS Apple silicon</a></li>
+              <li><a data-installer="mac-x64" href="https://github.com/asallem94/aiide/releases/download/v0.1.1/aiide-0.1.1-mac-x64.dmg">macOS Intel</a></li>
+              <li><a data-installer="win" href="https://github.com/asallem94/aiide/releases/download/v0.1.1/aiide-0.1.1-win-x64.exe">Windows</a></li>
+              <li><a data-installer="linux-appimage" href="https://github.com/asallem94/aiide/releases/download/v0.1.1/aiide-0.1.1-linux-x86_64.AppImage">Linux AppImage</a></li>
+              <li><a data-installer="linux-deb" href="https://github.com/asallem94/aiide/releases/download/v0.1.1/aiide-0.1.1-linux-amd64.deb">Linux deb</a></li>
+            </ul>
             <p>Technologies: Electron, React, Monaco</p>
             <p>A desktop code editor with a file tree, terminal, and an AI chat that can plan a change, debug a failure, or apply edits.</p>
             <ul><small>
               <li>Talks to a local Ollama model, or to Gemini and OpenAI-compatible endpoints.</li>
               <li>Ask, Plan, Debug, and Agent modes. Agent edits can be reviewed before they are applied.</li>
-              <li>The download button picks the latest build for this computer.</li>
+              <li>The download button picks the build for this computer. The other installers are listed under it.</li>
             </small></ul>
             <img src="img/portfolio/aiide.png" class="img-desktop" alt="aiide">
           </div>
