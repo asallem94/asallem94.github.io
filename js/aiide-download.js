@@ -1,10 +1,4 @@
 (function () {
-  var repo = 'asallem94/aiide'
-  var button = document.getElementById('aiide-download')
-  var osName = document.getElementById('aiide-download-os')
-  var links = document.querySelectorAll('#aiide-installers a')
-  if (!button || !osName || !links.length) return
-
   var installers = {
     'mac-arm64': { label: 'macOS Apple silicon', pattern: /arm64\.dmg$/i },
     'mac-x64': { label: 'macOS Intel', pattern: /x64\.dmg$/i },
@@ -12,6 +6,20 @@
     'linux-appimage': { label: 'Linux', pattern: /\.AppImage$/i },
     'linux-deb': { label: 'Linux', pattern: /\.deb$/i },
   }
+
+  var apps = [
+    { repo: 'asallem94/aiide', button: 'aiide-download', osName: 'aiide-download-os', list: 'aiide-installers' },
+    { repo: 'asallem94/aiide3d', button: 'aiide3d-download', osName: 'aiide3d-download-os', list: 'aiide3d-installers' },
+  ].map(function (app) {
+    app.buttonEl = document.getElementById(app.button)
+    app.osEl = document.getElementById(app.osName)
+    app.links = document.querySelectorAll('#' + app.list + ' a')
+    return app
+  }).filter(function (app) {
+    return app.buttonEl && app.osEl && app.links.length
+  })
+
+  if (!apps.length) return
 
   var current = detect()
 
@@ -32,36 +40,44 @@
     return null
   }
 
-  function apply(assets) {
-    for (var i = 0; i < links.length; i += 1) {
-      var id = links[i].getAttribute('data-installer')
+  function apply(app, assets) {
+    for (var i = 0; i < app.links.length; i += 1) {
+      var id = app.links[i].getAttribute('data-installer')
       var asset = assetFor(assets, id)
-      if (asset) links[i].href = asset.browser_download_url
+      if (asset) app.links[i].href = asset.browser_download_url
     }
     var chosen = assetFor(assets, current.id)
-    if (chosen) button.href = chosen.browser_download_url
+    if (chosen) app.buttonEl.href = chosen.browser_download_url
   }
 
-  function show() {
-    osName.textContent = current.label
-    var chosen = document.querySelector('#aiide-installers a[data-installer="' + current.id + '"]')
-    if (chosen) button.href = chosen.href
+  function show(app) {
+    app.osEl.textContent = current.label
+    var chosen = document.querySelector('#' + app.list + ' a[data-installer="' + current.id + '"]')
+    if (chosen) app.buttonEl.href = chosen.href
   }
 
-  function load() {
-    fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
+  function load(app) {
+    fetch('https://api.github.com/repos/' + app.repo + '/releases/latest', {
       headers: { Accept: 'application/vnd.github+json' },
     }).then(function (response) {
       if (!response.ok) throw new Error('no release')
       return response.json()
     }).then(function (release) {
-      apply(release.assets || [])
+      apply(app, release.assets || [])
     }).catch(function () {
-      show()
+      show(app)
     })
   }
 
-  show()
+  function refresh() {
+    apps.forEach(show)
+  }
+
+  function loadAll() {
+    apps.forEach(load)
+  }
+
+  refresh()
 
   if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
     navigator.userAgentData.getHighEntropyValues(['architecture', 'platform']).then(function (info) {
@@ -72,15 +88,15 @@
       else if (/mac/i.test(platform)) current = arm
         ? { id: 'mac-arm64', label: 'macOS Apple silicon' }
         : { id: 'mac-x64', label: 'macOS Intel' }
-      show()
-      load()
-    }).catch(load)
+      refresh()
+      loadAll()
+    }).catch(loadAll)
     return
   }
 
   if (current.id === 'mac-arm64' && /Intel|x86_64|x64/i.test(navigator.platform || navigator.userAgent || '')) {
     current = { id: 'mac-x64', label: 'macOS Intel' }
-    show()
+    refresh()
   }
-  load()
+  loadAll()
 })()
