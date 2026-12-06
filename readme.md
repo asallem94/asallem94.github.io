@@ -35,8 +35,6 @@ devoloping a passion and understanding of the value of software engineering.
 # Projects
 * Meet-in: Meetup Inspired Web Application
   [LIVE](http://meet-in.herokuapp.com/) | [REPO](https://github.com/asallem94/Meetin)
-* Cannon Guardian: interactive web game
-  [LIVE](https://asallem94.github.io/Cannon-Guardian/cannon_guardian) | [REPO](https://github.com/asallem94/Cannon-Guardian)
 * IOS Event Management Application
 * Effects of Overweight Vehicles on New York State
   (https://trid.trb.org/view/1375435)
